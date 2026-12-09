@@ -29,7 +29,49 @@ module.exports = function (includes, t) {
 			st.end();
 		});
 
+		et.test('receiver and length are checked before fromIndex conversion', function (st) {
+			st['throws'](function () { includes(null, 0, thrower); }, TypeError, 'null receiver throws TypeError before fromIndex conversion');
+			st['throws'](function () { includes(undefined, 0, thrower); }, TypeError, 'undefined receiver throws TypeError before fromIndex conversion');
+
+			st['throws'](
+				function () { includes({ length: { valueOf: function () { throw new SyntaxError('length'); } } }, 0, thrower); },
+				SyntaxError,
+				'length conversion throws before fromIndex conversion'
+			);
+
+			st.equal(false, includes([], 0, thrower), 'empty array returns false without converting fromIndex');
+			st.equal(false, includes({ length: 0 }, 0, thrower), 'empty array-like returns false without converting fromIndex');
+
+			st.end();
+		});
+
 		et.end();
+	});
+
+	t.test('order of operations', function (st) {
+		var log = [];
+		var logged = {
+			length: { valueOf: function () { log.push('length'); return 1; } },
+			0: 1
+		};
+		includes(logged, 1, { valueOf: function () { log.push('fromIndex'); return 0; } });
+		st.deepEqual(log, ['length', 'fromIndex'], 'length is read before fromIndex is converted');
+
+		var shrinks = { length: 1, 0: 42 };
+		st.equal(
+			true,
+			includes(shrinks, 42, { valueOf: function () { shrinks.length = 0; return 0; } }),
+			'length is not re-read after fromIndex conversion shrinks it'
+		);
+
+		var grows = { length: 0, 0: 42 };
+		st.equal(
+			false,
+			includes(grows, 42, { valueOf: function () { grows.length = 1; return 0; } }),
+			'empty length returns false before fromIndex conversion can grow it'
+		);
+
+		st.end();
 	});
 
 	t.test('arraylike', function (st) {
