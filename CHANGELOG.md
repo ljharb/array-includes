@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v3.2.1](https://github.com/es-shims/array-includes/compare/v3.2.0...v3.2.1) - 2026-12-08
+
+### Fixed
+
+- [Fix] convert `fromIndex` after receiver and length checks, per spec [`#55`](https://github.com/es-shims/array-includes/issues/55)
+
+### Commits
+
+- [Dev Deps] update `@ljharb/eslint-config`, `auto-changelog`, `eslint`,` evalmd`, `globals`, `npmignore`, `tape` [`f357384`](https://github.com/es-shims/array-includes/commit/f3573846ba69203820c2940006b32adfae4fef82)
+- [actions] set least-privilege `cache-mode` [`ae98684`](https://github.com/es-shims/array-includes/commit/ae986848c1da4927689e018b4b6cc3615aaff134)
+
 ## [v3.2.0](https://github.com/es-shims/array-includes/compare/v3.1.9...v3.2.0) - 2026-09-09
 
 ### Commits
